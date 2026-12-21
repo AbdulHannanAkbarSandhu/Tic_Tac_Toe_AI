@@ -1,11 +1,36 @@
-# Tic_Tac_Toe_AI
-Welcome to the Tic Tac Toe AI Game!This project is a simple yet engaging implementation of the classic Tic Tac Toe game with an AI opponent. The AI uses the Minimax algorithm to play optimally against the human player. The game is built using Python and Pygame, providing an intuitive graphical interface for users to interact with. The project is divided into two main parts: the AI_TicTac.py, which contains the game logic, and the Game_interface.py, which handles the user interface and interactions.
-**Features:**
-*Human vs AI Gameplay*: Play against an AI that uses the Minimax algorithm to make optimal moves.
-*Graphical Interface*: User-friendly graphical interface built with Pygame.
-*Game Status Indication*: Clearly indicates when the game is won, lost, or tied.
-*Restart and Quit Options*: Option to restart the game or quit after a match ends.
-*Visual Winning Line*: Draws a line across the winning combination when a player wins.
-**Requirements:**
-*Python 3.6 or higher*
-*Pygame*
+# Tic Tac Toe AI
+
+An interactive Tic Tac Toe game with a minimax-based AI opponent. The game logic is kept separate from the Pygame interface so it can be tested without opening a graphical window.
+
+## Run locally
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install pygame
+python Game_interface.py
+```
+
+The core AI module (`AI_TicTac.py`) has no third-party runtime dependency. Run its regression tests with:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+GitHub Actions runs both the tests and a Python compilation check for every pull request.
+
+## Design
+
+`AI_TicTac.py` owns board state, terminal-state detection, utility scoring, and minimax move selection. `Game_interface.py` is responsible for rendering and user input. The AI assumes optimal play and selects a winning move when one exists, otherwise it delays a loss.
+
+## Features
+
+* Human vs AI gameplay
+* Minimax decision-making
+* Win, loss, tie, restart, and quit states
+* Visual winning line in the Pygame interface
+
+## Requirements
+
+* Python 3.9+
+* Pygame
